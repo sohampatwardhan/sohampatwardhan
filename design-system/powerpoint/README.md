@@ -5,8 +5,12 @@
 | `sohampatwardhan-template.potx` | The template. Open it in PowerPoint to start a new deck. |
 | `sohampatwardhan-template-sample.pptx` | One slide per layout, to check the design at a glance. |
 | `layouts.js` | The layouts as code. Any deck script can reuse them. |
-| `postprocess.py` | Writes the theme colors and orange bullets into a generated deck. Also makes the `.potx`. |
+| `postprocess.py` | Writes the theme colors into a generated deck and puts the design in the real slide master (paper background, title bar with gold stripe, title and body text styles, orange bullets). Layouts inherit from the master; Title, Section and Closing use a navy background. Also makes the `.potx`. |
 | `build-template.js` | Builds the sample deck and the template. |
+
+## Slide master
+
+The look lives in the slide master, so editing it in PowerPoint (View > Slide Master) restyles every layout. The `.potx` is saved from that master. Change colors and fonts in `tokens.json`, not by hand, then rebuild.
 
 ## Layouts
 
