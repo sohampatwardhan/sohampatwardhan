@@ -14,7 +14,7 @@ The look lives in the slide master, so editing it in PowerPoint (View > Slide Ma
 
 ## Layouts
 
-Title, Section, Title Only, Title and Body, Two Columns, Diagram (a navy panel for diagrams) and Closing.
+Title, Section, Title Only, Title and Body, Two Columns, Diagram (a light gray panel for diagrams) and Closing.
 
 Colors and fonts come from [`../tokens.json`](../tokens.json). Install the fonts in [`../fonts/`](../fonts/) before using the template, or PowerPoint will substitute other fonts.
 

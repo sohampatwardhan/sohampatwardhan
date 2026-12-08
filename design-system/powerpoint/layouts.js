@@ -118,12 +118,12 @@ function setup(pres) {
     slideNumber: pageNumber,
   });
 
-  // Diagram: a navy panel so diagrams look the same on a light slide.
+  // Diagram: a light gray panel; draw diagrams on it in navy.
   pres.defineSlideMaster({
     title: "Diagram",
     objects: [
       ...titleBar(),
-      { rect: { x: MX, y: 1.8, w: CW, h: 4.3, fill: { color: C.text1 } } },
+      { rect: { x: MX, y: 1.8, w: CW, h: 4.3, fill: { color: hex("panel") } } },
       bodyPh("caption", MX, 6.3, CW - 0.8, 0.7, { fontSize: 16 }),
     ],
     slideNumber: pageNumber,

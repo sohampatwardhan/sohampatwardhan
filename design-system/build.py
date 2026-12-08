@@ -6,7 +6,8 @@
 Writes:
   dist/tokens.css                       CSS custom properties (web)
   dist/sohampatwardhan-beamer.sty       Beamer colors, fonts and title templates (slides)
-  diagrams/mermaid-config.json          Mermaid theme (diagrams)
+  diagrams/mermaid-config.json          Mermaid theme, light gray panel (default)
+  diagrams/mermaid-config-dark.json     Mermaid theme for navy panels
 
 Edit tokens.json, run this, and commit the results. Do not edit the generated
 files by hand. The PowerPoint template reads the same colors in
@@ -95,38 +96,45 @@ sty = rf"""% {HEADER}
 """
 write("dist/sohampatwardhan-beamer.sty", sty)
 
-# Mermaid theme (dark: use with  mmdc -b "<navy>" -c mermaid-config.json)
-navy, nl, gold, orange = (f"#{colors[k]}" for k in ("navy", "navylight", "gold", "orange"))
-mermaid = {
-    "theme": "base",
-    "themeVariables": {
-        "fontFamily": f'{body["family"]}, sans-serif',
-        "background": navy,
-        "primaryColor": nl,
-        "primaryBorderColor": gold,
-        "primaryTextColor": "#FFFFFF",
-        "secondaryColor": nl,
-        "lineColor": "#FFFFFF",
-        "textColor": "#FFFFFF",
-        "noteBkgColor": gold,
-        "noteBorderColor": orange,
-        "noteTextColor": navy,
-        "actorBkg": nl,
-        "actorBorder": gold,
-        "actorTextColor": "#FFFFFF",
-        "actorLineColor": "#FFFFFF",
-        "signalColor": "#FFFFFF",
-        "signalTextColor": "#FFFFFF",
-        "labelBoxBkgColor": nl,
-        "labelBoxBorderColor": gold,
-        "labelTextColor": "#FFFFFF",
-        "transitionColor": "#FFFFFF",
-        "transitionLabelColor": "#FFFFFF",
-        "stateBkg": nl,
-        "stateLabelColor": "#FFFFFF",
-        "specialStateColor": gold,
-        "initialColor": gold,
-        "edgeLabelBackground": navy,
-    },
-}
-write("diagrams/mermaid-config.json", json.dumps(mermaid, indent=2) + "\n")
+# Mermaid themes. Default is light: navy lines and text on the light gray panel
+# (use with  mmdc -b "<panel>" -c mermaid-config.json). The dark variant is for navy panels.
+navy, nl, gold, orange, panel = (f"#{colors[k]}" for k in ("navy", "navylight", "gold", "orange", "panel"))
+
+
+def mermaid_theme(bg, fill, border, text, line, label_bg):
+    return {
+        "theme": "base",
+        "themeVariables": {
+            "fontFamily": f'{body["family"]}, sans-serif',
+            "background": bg,
+            "primaryColor": fill,
+            "primaryBorderColor": border,
+            "primaryTextColor": text,
+            "secondaryColor": fill,
+            "lineColor": line,
+            "textColor": text,
+            "noteBkgColor": gold,
+            "noteBorderColor": orange,
+            "noteTextColor": navy,
+            "actorBkg": fill,
+            "actorBorder": border,
+            "actorTextColor": text,
+            "actorLineColor": line,
+            "signalColor": line,
+            "signalTextColor": text,
+            "labelBoxBkgColor": fill,
+            "labelBoxBorderColor": border,
+            "labelTextColor": text,
+            "transitionColor": line,
+            "transitionLabelColor": text,
+            "stateBkg": fill,
+            "stateLabelColor": text,
+            "specialStateColor": navy,
+            "initialColor": navy,
+            "edgeLabelBackground": label_bg,
+        },
+    }
+
+
+write("diagrams/mermaid-config.json", json.dumps(mermaid_theme(panel, "#FFFFFF", navy, navy, navy, panel), indent=2) + "\n")
+write("diagrams/mermaid-config-dark.json", json.dumps(mermaid_theme(navy, nl, gold, "#FFFFFF", "#FFFFFF", navy), indent=2) + "\n")

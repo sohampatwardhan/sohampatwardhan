@@ -29,7 +29,8 @@ Both fonts are open fonts under the SIL Open Font License. Files and licenses ar
 | [`tokens.json`](tokens.json) | Colors and fonts | Source |
 | [`dist/tokens.css`](dist/tokens.css) | CSS custom properties for web pages | Yes |
 | [`dist/sohampatwardhan-beamer.sty`](dist/sohampatwardhan-beamer.sty) | Beamer slides: colors, fonts, title bar, navy title slide | Yes |
-| [`diagrams/mermaid-config.json`](diagrams/mermaid-config.json) | Mermaid theme | Yes |
+| [`diagrams/mermaid-config.json`](diagrams/mermaid-config.json) | Mermaid theme for the light gray diagram panel (`-b "#E4E7ED"`) | Yes |
+| [`diagrams/mermaid-config-dark.json`](diagrams/mermaid-config-dark.json) | Mermaid theme for navy panels | Yes |
 | [`powerpoint/`](powerpoint/) | PowerPoint template (`.potx`), sample deck, and `layouts.js` for building your own decks on the same layouts | Colors and fonts read from `tokens.json` |
 | [`fonts/`](fonts/) | Font files | Source |
 | [`build.py`](build.py) | Regenerates the files marked Yes | |
@@ -73,7 +74,7 @@ Call `\DStitleframe` for the navy title slide. The colors (`navy`, `gold`, ...) 
 **Mermaid diagrams:**
 
 ```bash
-mmdc -b "#0B1F4B" -c .tmp-ds/design-system/diagrams/mermaid-config.json -i diagram.mmd -o diagram.pdf
+mmdc -b "#E4E7ED" -c .tmp-ds/design-system/diagrams/mermaid-config.json -i diagram.mmd -o diagram.pdf
 ```
 
 The navy background is baked in so a diagram looks right on a light or a dark slide.
