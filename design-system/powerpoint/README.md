@@ -1,24 +1,45 @@
-# PowerPoint template
+# PowerPoint
 
 | File | What it is |
 | --- | --- |
 | `sohampatwardhan-template.potx` | The template. Open it in PowerPoint to start a new deck. |
 | `sohampatwardhan-template-sample.pptx` | One slide per layout, to check the design at a glance. |
-| `build-template.js`, `finish-template.py` | Scripts that generate both files. |
+| `layouts.js` | The layouts as code. Any deck script can reuse them. |
+| `postprocess.py` | Writes the theme colors and orange bullets into a generated deck. Also makes the `.potx`. |
+| `build-template.js` | Builds the sample deck and the template. |
 
 ## Layouts
 
 Title, Section, Title Only, Title and Body, Two Columns, Diagram (a navy panel for diagrams) and Closing.
 
-The theme colors and fonts come from the [design system](../README.md). Install the fonts in [`../fonts/`](../fonts/) before using the template, or PowerPoint will substitute other fonts.
+Colors and fonts come from [`../tokens.json`](../tokens.json). Install the fonts in [`../fonts/`](../fonts/) before using the template, or PowerPoint will substitute other fonts.
 
-## Rebuild
+## Build your own deck from code
 
-Needs Node with `pptxgenjs` and Python 3. `PPTX_SKILL_DIR` points at the folder that holds the `apply_theme.js` helper.
+Needs Node with `pptxgenjs` and Python 3. No other tools.
+
+```js
+const pptxgen = require("pptxgenjs");
+const { setup } = require("<design-system>/powerpoint/layouts.js");
+
+const pres = new pptxgen();
+setup(pres);                                   // wide 16:9, theme fonts, all layouts
+const s = pres.addSlide({ masterName: "Title and Body" });
+s.addText("My title", { placeholder: "title" });
+s.addText([{ text: "A point", options: { bullet: true } }], { placeholder: "body" });
+await pres.writeFile({ fileName: "deck.pptx" });
+```
 
 ```bash
-NODE_PATH=<folder with node_modules> PPTX_SKILL_DIR=<skill folder> node build-template.js
-python3 finish-template.py
+python3 <design-system>/powerpoint/postprocess.py deck.pptx
+```
+
+Fill placeholders by name (`title`, `body`, `subtitle`, `author`, `left`, `right`, `caption`, and so on) and never set position, size or color on them, so the layout stays in charge.
+
+## Rebuild the template
+
+```bash
+NODE_PATH=<folder with node_modules> node build-template.js
 ```
 
 ## Known limits

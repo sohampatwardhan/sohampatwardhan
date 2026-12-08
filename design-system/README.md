@@ -30,7 +30,7 @@ Both fonts are open fonts under the SIL Open Font License. Files and licenses ar
 | [`dist/tokens.css`](dist/tokens.css) | CSS custom properties for web pages | Yes |
 | [`dist/sohampatwardhan-beamer.sty`](dist/sohampatwardhan-beamer.sty) | Beamer slides: colors, fonts, title bar, navy title slide | Yes |
 | [`diagrams/mermaid-config.json`](diagrams/mermaid-config.json) | Mermaid theme | Yes |
-| [`powerpoint/`](powerpoint/) | PowerPoint template (`.potx`), sample deck, build scripts | Built from the same colors by hand (see below) |
+| [`powerpoint/`](powerpoint/) | PowerPoint template (`.potx`), sample deck, and `layouts.js` for building your own decks on the same layouts | Colors and fonts read from `tokens.json` |
 | [`fonts/`](fonts/) | Font files | Source |
 | [`build.py`](build.py) | Regenerates the files marked Yes | |
 
@@ -78,16 +78,15 @@ mmdc -b "#0B1F4B" -c .tmp-ds/design-system/diagrams/mermaid-config.json -i diagr
 
 The navy background is baked in so a diagram looks right on a light or a dark slide.
 
-**PowerPoint.** Open [`powerpoint/sohampatwardhan-template.potx`](powerpoint/sohampatwardhan-template.potx). Install the fonts first.
+**PowerPoint.** Open [`powerpoint/sohampatwardhan-template.potx`](powerpoint/sohampatwardhan-template.potx) and install the fonts first. To generate a deck from code on the same layouts, use `powerpoint/layouts.js` and `powerpoint/postprocess.py` (see [`powerpoint/README.md`](powerpoint/README.md)).
 
 ## Changing the system
 
 1. Edit `tokens.json`.
 2. `python3 build.py`, then commit the generated files with it.
-3. If a color changed, update the `THEME` block in `powerpoint/build-template.js` to match and rebuild the template (see [`powerpoint/README.md`](powerpoint/README.md)). This is the one manual step.
+3. Rebuild the PowerPoint template (`powerpoint/build-template.js`, see [`powerpoint/README.md`](powerpoint/README.md)). It reads the same `tokens.json`.
 4. Projects pick up the change when they bump their pinned commit.
 
 ## Known gaps
 
 - The personal website ([sohampatwardhan.github.io](https://sohampatwardhan.github.io)) shares the Space Grotesk typeface but not the palette: it is a near-black space theme with indigo glows. Decide whether the site adopts these tokens or the tokens grow a "space" theme.
-- PowerPoint colors are copied by hand, not generated.
