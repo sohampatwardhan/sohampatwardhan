@@ -1,0 +1,11 @@
+/* Generated from tokens.json by build.py. Do not edit by hand. */
+:root {
+  --color-navy: #0B1F4B;
+  --color-navylight: #16316E;
+  --color-paper: #F7F8FB;
+  --color-tint: #E8EEF8;
+  --color-gold: #FFB400;
+  --color-orange: #FF7A1A;
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}

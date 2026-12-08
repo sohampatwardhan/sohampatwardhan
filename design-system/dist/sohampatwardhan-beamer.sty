@@ -1,0 +1,55 @@
+% Generated from tokens.json by build.py. Do not edit by hand.
+%
+% Usage in a deck (from the folder that holds the .tex file):
+%   \def\DSroot{path/to/design-system/}   % must end with a slash
+%   \usepackage{\DSroot dist/sohampatwardhan-beamer}
+% Build with xelatex. The deck gets: white title slide on navy via \DStitleframe,
+% off-white content slides with a navy title bar and gold stripe, orange bullets.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sohampatwardhan-beamer}[2026/12/08 Soham Patwardhan design system]
+\providecommand{\DSroot}{design-system/}
+\RequirePackage{fontspec}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\setsansfont{Inter}[Path=\DSroot fonts/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\newfontfamily\headingfont{SpaceGrotesk}[Path=\DSroot fonts/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold]
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{navy}{HTML}{0B1F4B}
+\definecolor{navylight}{HTML}{16316E}
+\definecolor{paper}{HTML}{F7F8FB}
+\definecolor{tint}{HTML}{E8EEF8}
+\definecolor{gold}{HTML}{FFB400}
+\definecolor{orange}{HTML}{FF7A1A}
+\setbeamerfont{frametitle}{family=\headingfont,size=\Large,series=\bfseries}
+\setbeamerfont{title}{family=\headingfont,series=\bfseries}
+\setbeamerfont{itemize/enumerate body}{size=\normalsize}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=paper}
+\setbeamercolor{normal text}{fg=navy,bg=paper}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{alerted text}{fg=orange}
+\setbeamercolor{title}{fg=white,bg=navy}
+\setbeamercolor{subtitle}{fg=gold}
+\setbeamercolor{frametitle}{fg=white,bg=navy}
+\setbeamercolor{itemize item}{fg=orange}
+\setbeamercolor{itemize subitem}{fg=orange}
+\setbeamercolor{enumerate item}{fg=orange}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1.9em,dp=0.55em,leftskip=1cm]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+  \nointerlineskip
+  {\color{gold}\rule{\paperwidth}{3pt}}\par
+  \vspace{0.2em}}
+\setbeamertemplate{footline}{\hfill\scriptsize\color{navy}\insertframenumber\hspace{1em}\vspace{0.6em}}
+% Navy title slide. Fill in \title, \subtitle, \author, \institute and \date first.
+\newcommand{\DStitleframe}{%
+  {\setbeamercolor{background canvas}{bg=navy}%
+   \setbeamercolor{normal text}{fg=white,bg=navy}%
+   \setbeamertemplate{footline}{}%
+   \begin{frame}[plain]
+     \usebeamercolor[fg]{normal text}
+     \titlepage
+   \end{frame}}}
+\endinput

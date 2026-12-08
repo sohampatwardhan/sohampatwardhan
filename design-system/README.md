@@ -1,42 +1,93 @@
 # Design system
 
-Colors, fonts and templates I use for slides and diagrams.
+Colors, fonts and templates I use across projects: slides, diagrams, documents and web pages. One source, many outputs.
 
-## Colors
+**[`tokens.json`](tokens.json) is the source of truth.** Everything else is generated from it or follows it. Change a token once, run `python3 build.py`, and every place that uses the system can pick up the change.
+
+## Tokens
 
 | Name | Hex | Use |
 | --- | --- | --- |
-| Navy | `#0B1F4B` | Dark backgrounds, text on light backgrounds, title bars |
-| Navy light | `#16316E` | Box fills and panels on navy |
-| Paper | `#F7F8FB` | Content slide background |
-| Tint | `#E8EEF8` | Pale blue tint for light surfaces |
-| Gold | `#FFB400` | Stripes, outlines, subtitles on navy |
-| Orange | `#FF7A1A` | Bullets, alerts, the attacker or warning element |
+| `navy` | `#0B1F4B` | Dark backgrounds, text on light backgrounds, title bars |
+| `navylight` | `#16316E` | Box fills and panels on navy |
+| `paper` | `#F7F8FB` | Content slide background |
+| `tint` | `#E8EEF8` | Pale blue tint for light surfaces |
+| `gold` | `#FFB400` | Stripes, outlines, subtitles on navy |
+| `orange` | `#FF7A1A` | Bullets, alerts, the attacker or warning element |
 
-Also in [`tokens.json`](tokens.json).
+| Font | Use |
+| --- | --- |
+| Space Grotesk | Titles and heavy text. Not for running body text. |
+| Inter | Body text. |
 
-## Fonts
-
-- **Space Grotesk** for titles and heavy text. It is also the typeface of [sohampatwardhan.github.io](https://sohampatwardhan.github.io). Not for running body text.
-- **Inter** for body text.
-
-Both are open fonts under the SIL Open Font License. The files and license texts are in [`fonts/`](fonts/). Install them before using the templates.
-
-## Slides
-
-- The title, section and closing slides are navy with white text and a gold subtitle.
-- Content slides are off-white with navy text, a full-width navy title bar with a gold stripe, and orange bullets.
-- Diagrams sit on their own opaque navy panel, so they look the same on a light or a dark slide.
+Both fonts are open fonts under the SIL Open Font License. Files and licenses are in [`fonts/`](fonts/).
 
 ## What is here
 
-| Path | What it holds |
-| --- | --- |
-| [`powerpoint/`](powerpoint/) | PowerPoint template (`.potx`), a sample deck and the scripts that build them |
-| [`diagrams/mermaid-config.json`](diagrams/mermaid-config.json) | Mermaid theme in these colors. Render with `mmdc -b "#0B1F4B" -c mermaid-config.json`. |
-| [`fonts/`](fonts/) | Space Grotesk and Inter, with their licenses |
-| [`tokens.json`](tokens.json) | Colors and fonts in one file |
+| Path | What it is | Generated? |
+| --- | --- | --- |
+| [`tokens.json`](tokens.json) | Colors and fonts | Source |
+| [`dist/tokens.css`](dist/tokens.css) | CSS custom properties for web pages | Yes |
+| [`dist/sohampatwardhan-beamer.sty`](dist/sohampatwardhan-beamer.sty) | Beamer slides: colors, fonts, title bar, navy title slide | Yes |
+| [`diagrams/mermaid-config.json`](diagrams/mermaid-config.json) | Mermaid theme | Yes |
+| [`powerpoint/`](powerpoint/) | PowerPoint template (`.potx`), sample deck, build scripts | Built from the same colors by hand (see below) |
+| [`fonts/`](fonts/) | Font files | Source |
+| [`build.py`](build.py) | Regenerates the files marked Yes | |
 
-## Used by
+## Using it from any project
 
-- [heartbeat-guard](https://github.com/sohampatwardhan/heartbeat-guard): Beamer slides. The Beamer palette is defined at the top of `slides/proposal-review.tex`, and the fonts are bundled in `slides/fonts/` so its CI build needs no install.
+Pin to a commit so a later change to the design system does not alter an old project by surprise. Replace `<commit>` with the commit you want, and bump it on purpose when you want the update.
+
+**Get the files** (works in any repo, locally or in CI):
+
+```bash
+git clone --depth 1 https://github.com/sohampatwardhan/sohampatwardhan.git .tmp-ds
+git -C .tmp-ds fetch --depth 1 origin <commit> && git -C .tmp-ds checkout <commit>
+```
+
+Then use `.tmp-ds/design-system/`, and keep it out of Git (add it to `.gitignore`).
+
+**Web page.** Link the variables and use them:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sohampatwardhan/sohampatwardhan@<commit>/design-system/dist/tokens.css">
+```
+
+```css
+body { font-family: var(--font-body); background: var(--color-paper); color: var(--color-navy); }
+h1, h2 { font-family: var(--font-heading); }
+```
+
+The fonts themselves still need loading: from Google Fonts, or `@font-face` rules pointing at `fonts/`.
+
+**Beamer slides** (build with `xelatex`):
+
+```latex
+\documentclass[aspectratio=169,11pt]{beamer}
+\def\DSroot{.tmp-ds/design-system/}
+\usepackage{\DSroot dist/sohampatwardhan-beamer}
+```
+
+Call `\DStitleframe` for the navy title slide. The colors (`navy`, `gold`, ...) are available for TikZ and anything else.
+
+**Mermaid diagrams:**
+
+```bash
+mmdc -b "#0B1F4B" -c .tmp-ds/design-system/diagrams/mermaid-config.json -i diagram.mmd -o diagram.pdf
+```
+
+The navy background is baked in so a diagram looks right on a light or a dark slide.
+
+**PowerPoint.** Open [`powerpoint/sohampatwardhan-template.potx`](powerpoint/sohampatwardhan-template.potx). Install the fonts first.
+
+## Changing the system
+
+1. Edit `tokens.json`.
+2. `python3 build.py`, then commit the generated files with it.
+3. If a color changed, update the `THEME` block in `powerpoint/build-template.js` to match and rebuild the template (see [`powerpoint/README.md`](powerpoint/README.md)). This is the one manual step.
+4. Projects pick up the change when they bump their pinned commit.
+
+## Known gaps
+
+- The personal website ([sohampatwardhan.github.io](https://sohampatwardhan.github.io)) shares the Space Grotesk typeface but not the palette: it is a near-black space theme with indigo glows. Decide whether the site adopts these tokens or the tokens grow a "space" theme.
+- PowerPoint colors are copied by hand, not generated.
