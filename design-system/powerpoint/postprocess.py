@@ -73,10 +73,10 @@ DARK_LAYOUTS = {"Title", "Section", "Closing"}
 BAR_H, STRIPE_H = 1188720, 64008
 
 
-def _rect(sid: int, name: str, y: int, cy: int, clr: str) -> str:
+def _rect(sid: int, name: str, y: int, cy: int, clr: str, x: int = 0) -> str:
     return (
         f'<p:sp><p:nvSpPr><p:cNvPr id="{sid}" name="{name}"/><p:cNvSpPr/><p:nvPr userDrawn="1"/></p:nvSpPr>'
-        f'<p:spPr><a:xfrm><a:off x="0" y="{y}"/><a:ext cx="{SLIDE_W}" cy="{cy}"/></a:xfrm>'
+        f'<p:spPr><a:xfrm><a:off x="{x}" y="{y}"/><a:ext cx="{SLIDE_W - x}" cy="{cy}"/></a:xfrm>'
         f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:schemeClr val="{clr}"/></a:solidFill><a:ln><a:noFill/></a:ln></p:spPr>'
         '<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang="en-US"/></a:p></p:txBody></p:sp>'
     )
@@ -93,7 +93,8 @@ def _ph(sid: int, name: str, ph: str, x: int, y: int, cx: int, cy: int, anchor: 
 
 MASTER_SHAPES = (
     _rect(100, "Title bar", 0, BAR_H, "tx1")
-    + _rect(101, "Title stripe", BAR_H, STRIPE_H, "accent1")
+    + _rect(101, "Title stripe", BAR_H - 1, STRIPE_H, "accent1", x=640080)  # starts at the text margin
+    + _rect(104, "Footer stripe", 6812280, 45720, "accent1")  # thin gold line along the bottom edge
     + _ph(102, "Title Placeholder", '<p:ph type="title"/>', 640080, 182880, 10911535, 822960, "ctr", "Click to edit title")
     + _ph(103, "Text Placeholder", '<p:ph type="body" idx="1"/>', 640080, 1691640, 10911535, 4480560, "t", "Click to edit text")
 )
