@@ -40,9 +40,12 @@ timeline
              : Embedded Systems for IoT
              : Concepts of Object-Oriented Design
 
-        2026 : Full-Stack Software Engineer Co-op at ThriveIEP (completed August 2026)
+        2026 : Full-Stack Software Engineer Co-op at ThriveIEP (Jan-Aug 2026)
              : Connected Devices
-             : Secure Boot and Intrusion Detection for Cyber-Physical IoT Devices under Physical and Network Attacks
+             : Secure Boot and Intrusion Detection for Cyber-Physical IoT Devices under Physical and Network Attacks (Project)
+
+        2027 : Software Vulnerabilities and Security
+             : Secure Boot and Intrusion Detection for Cyber-Physical IoT Devices under Physical and Network Attacks (Thesis)
 
 ```
 
